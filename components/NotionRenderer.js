@@ -1,10 +1,10 @@
 import Image from 'next/image';
 import { getBlocks } from '../lib/notion';
 
-export default async function NotionRenderer({ blockId, compact = false, imageAlt = '' }) {
+export default async function NotionRenderer({ blockId, blocks: prefetchedBlocks, compact = false, imageAlt = '' }) {
   const contentFontFamily = '"IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif';
 
-  const blocks = await getBlocks(blockId);
+  const blocks = prefetchedBlocks ?? await getBlocks(blockId);
 
   const renderText = (textArr) => {
     if (!textArr) return null;

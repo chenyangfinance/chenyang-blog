@@ -1,0 +1,301 @@
+{
+  "updated": "2026-12-28",
+  "papers": [
+    {
+      "id": "can-chatgpt-forecast-stock-price-movements-return-predictability-and-large-language-models",
+      "title": "Can ChatGPT forecast stock price movements? Return predictability and large language models",
+      "authors": [
+        "Lopez-Lira",
+        "Tang"
+      ],
+      "year": 2026,
+      "venue": "Journal of Financial Economics",
+      "venueShort": "JFE",
+      "field": "Finance",
+      "status": "published",
+      "url": "https://www.sciencedirect.com/science/article/abs/pii/S0304405X26001066",
+      "doi": null,
+      "note": null
+    },
+    {
+      "id": "10.1093/rfs/hhaf081",
+      "title": "Dissecting Corporate Culture Using Generative AI",
+      "authors": [
+        "Li",
+        "Mai",
+        "Shen",
+        "Yang",
+        "Zhang"
+      ],
+      "year": 2026,
+      "venue": "The Review of Financial Studies",
+      "venueShort": "RFS",
+      "field": "Finance",
+      "status": "published",
+      "url": "https://doi.org/10.1093/rfs/hhaf081",
+      "doi": "10.1093/rfs/hhaf081",
+      "note": null
+    },
+    {
+      "id": "10.1093/rfs/hhag050",
+      "title": "Generative AI and asset management",
+      "authors": [
+        "Sheng",
+        "Sun",
+        "Yang",
+        "Zhang"
+      ],
+      "year": 2026,
+      "venue": "The Review of Financial Studies",
+      "venueShort": "RFS",
+      "field": "Finance",
+      "status": "published",
+      "url": "https://doi.org/10.1093/rfs/hhag050",
+      "doi": "10.1093/rfs/hhag050",
+      "note": null
+    },
+    {
+      "id": "10.1093/rfs/hhag064",
+      "title": "Generative AI and Data Quality: Implications for Productivity, Labor Displacement, and Policy",
+      "authors": [
+        "Cai"
+      ],
+      "year": 2026,
+      "venue": "The Review of Financial Studies",
+      "venueShort": "RFS",
+      "field": "Finance",
+      "status": "published",
+      "url": "https://doi.org/10.1093/rfs/hhag064",
+      "doi": "10.1093/rfs/hhag064",
+      "note": null
+    },
+    {
+      "id": "10.3386/w31222",
+      "title": "Generative AI and firm values",
+      "authors": [
+        "Eisfeldt",
+        "Schubert",
+        "Zhang",
+        "Taska"
+      ],
+      "year": 2026,
+      "venue": "The Journal of Finance",
+      "venueShort": "JF",
+      "field": "Finance",
+      "status": "published",
+      "url": "https://doi.org/10.3386/w31222",
+      "doi": "10.3386/w31222",
+      "note": null
+    },
+    {
+      "id": "10.1016/j.jfineco.2023.103745",
+      "title": "Artificial intelligence, firm growth, and product innovation",
+      "authors": [
+        "Babina",
+        "Fedyk",
+        "He",
+        "Hodson"
+      ],
+      "year": 2024,
+      "venue": "Journal of Financial Economics",
+      "venueShort": "JFE",
+      "field": "Finance",
+      "status": "published",
+      "url": "https://doi.org/10.1016/j.jfineco.2023.103745",
+      "doi": "10.1016/j.jfineco.2023.103745",
+      "note": null
+    },
+    {
+      "id": "from-man-vs-machine-to-man-machine-the-art-and-ai-of-stock-analyses",
+      "title": "From Man vs. Machine to Man + Machine: The art and AI of stock analyses",
+      "authors": [
+        "Cao",
+        "Jiang",
+        "Wang",
+        "Yang"
+      ],
+      "year": 2024,
+      "venue": "Journal of Financial Economics",
+      "venueShort": "JFE",
+      "field": "Finance",
+      "status": "published",
+      "url": "https://www.sciencedirect.com/science/article/abs/pii/S0304405X24001338",
+      "doi": null,
+      "note": null
+    },
+    {
+      "id": "10.1111/1475-679x.70063",
+      "title": "AI democratization and trading inequality",
+      "authors": [
+        "Chang",
+        "Dong",
+        "Martin",
+        "Zhou"
+      ],
+      "year": 2026,
+      "venue": "Journal of Accounting Research",
+      "venueShort": "JAR",
+      "field": "Accounting",
+      "status": "published",
+      "url": "https://doi.org/10.1111/1475-679x.70063",
+      "doi": "10.1111/1475-679x.70063",
+      "note": null
+    },
+    {
+      "id": "10.1007/s11142-025-09916-1",
+      "title": "Corporate responses to generative AI: early evidence from conference calls",
+      "authors": [
+        "Jia",
+        "Li",
+        "Ma",
+        "Xu"
+      ],
+      "year": 2026,
+      "venue": "Review of Accounting Studies",
+      "venueShort": "RAST",
+      "field": "Accounting",
+      "status": "published",
+      "url": "https://link.springer.com/article/10.1007/s11142-025-09916-1",
+      "doi": "10.1007/s11142-025-09916-1",
+      "note": null
+    },
+    {
+      "id": "generative-ai-and-investor-processing-of-financial-information",
+      "title": "Generative AI and investor processing of financial information",
+      "authors": [
+        "Blankespoor",
+        "Croom",
+        "Grant"
+      ],
+      "year": 2026,
+      "venue": "Journal of Accounting and Economics",
+      "venueShort": "JAE",
+      "field": "Accounting",
+      "status": "published",
+      "url": "https://www.sciencedirect.com/science/article/abs/pii/S0165410126000510",
+      "doi": null,
+      "note": null
+    },
+    {
+      "id": "10.1111/1475-679x.70051",
+      "title": "How Stock Market Participants Use Generative Artificial Intelligence: Evidence from User-Platform Interaction",
+      "authors": [
+        "Ecker",
+        "Li",
+        "Li",
+        "Wu"
+      ],
+      "year": 2026,
+      "venue": "Journal of Accounting Research",
+      "venueShort": "JAR",
+      "field": "Accounting",
+      "status": "published",
+      "url": "https://doi.org/10.1111/1475-679x.70051",
+      "doi": "10.1111/1475-679x.70051",
+      "note": null
+    },
+    {
+      "id": "the-impact-of-generative-ai-on-information-processing-evidence-from-the-ban-of-chatgpt-in-italy",
+      "title": "The impact of generative AI on information processing: Evidence from the ban of ChatGPT in Italy",
+      "authors": [
+        "Bertomeu",
+        "Lin",
+        "Liu",
+        "Ni"
+      ],
+      "year": 2025,
+      "venue": "Journal of Accounting and Economics",
+      "venueShort": "JAE",
+      "field": "Accounting",
+      "status": "published",
+      "url": "https://www.sciencedirect.com/science/article/abs/pii/S0165410125000187",
+      "doi": null,
+      "note": null
+    },
+    {
+      "id": "10.2139/ssrn.4986017",
+      "title": "Generative AI in Financial Reporting",
+      "authors": [
+        "Blankespoor",
+        "deHaan",
+        "Li"
+      ],
+      "year": null,
+      "venue": "SSRN Working Paper",
+      "venueShort": "SSRN",
+      "field": "Accounting",
+      "status": "working-paper",
+      "url": "https://doi.org/10.2139/ssrn.4986017",
+      "doi": "10.2139/ssrn.4986017",
+      "note": null
+    },
+    {
+      "id": "scaling-point-in-time-language-models",
+      "title": "Scaling point-in-time language models",
+      "authors": [
+        "Kelly",
+        "Malamud",
+        "Schwab",
+        "Xu"
+      ],
+      "year": 2026,
+      "venue": "NBER Working Paper",
+      "venueShort": "NBER",
+      "field": "Economics",
+      "status": "working-paper",
+      "url": "https://www.nber.org/papers/w35247",
+      "doi": null,
+      "note": null
+    },
+    {
+      "id": "generative-ai-at-work",
+      "title": "Generative AI at work",
+      "authors": [
+        "Brynjolfsson",
+        "Li",
+        "Raymond"
+      ],
+      "year": 2025,
+      "venue": "The Quarterly Journal of Economics",
+      "venueShort": "QJE",
+      "field": "Economics",
+      "status": "published",
+      "url": "https://academic.oup.com/qje/article/140/2/889/7990658",
+      "doi": null,
+      "note": null
+    },
+    {
+      "id": "10.1287/mnsc.2024.05420",
+      "title": "Who is AI replacing? The impact of generative AI on online freelancing platforms",
+      "authors": [
+        "Demirci",
+        "Hannane",
+        "Zhu"
+      ],
+      "year": 2025,
+      "venue": "Management Science",
+      "venueShort": "MS",
+      "field": "Management & Marketing",
+      "status": "published",
+      "url": "https://doi.org/10.1287/mnsc.2024.05420",
+      "doi": "10.1287/mnsc.2024.05420",
+      "note": null
+    },
+    {
+      "id": "10.1126/science.adh2586",
+      "title": "Experimental Evidence on the Productivity Effects of Generative Artificial Intelligence",
+      "authors": [
+        "Noy",
+        "Zhang"
+      ],
+      "year": 2023,
+      "venue": "Science",
+      "venueShort": "Science",
+      "field": "Management & Marketing",
+      "status": "published",
+      "url": "https://doi.org/10.1126/science.adh2586",
+      "doi": "10.1126/science.adh2586",
+      "note": null
+    }
+  ]
+}
