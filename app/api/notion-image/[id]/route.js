@@ -1,38 +1,30 @@
+import { isInPublishedEntry, isNotionId, notionFetch } from '../../../../lib/notion';
+
+const notFound = () => new Response('Image not found', { status: 404 });
+
 export async function GET(_request, { params }) {
   const { id } = await params;
-  const token = process.env.NOTION_AUTH_TOKEN;
+  if (!isNotionId(id)) return notFound();
 
-  if (!token) {
-    return new Response('Missing Notion token', { status: 500 });
+  let image;
+
+  try {
+    // Notion file URLs expire, so the block itself must always be read fresh.
+    const block = await notionFetch(`/blocks/${id}`, { fresh: true });
+    if (block.type !== 'image' || !(await isInPublishedEntry(block))) return notFound();
+    image = block.image;
+  } catch (error) {
+    if (error.status === 400 || error.status === 404) return notFound();
+    return new Response('Could not load Notion image block', { status: 502 });
   }
 
-  const blockRes = await fetch(`https://api.notion.com/v1/blocks/${id}`, {
-    headers: {
-      'Authorization': `Bearer ${token}`,
-      'Notion-Version': '2022-06-28'
-    },
-    cache: 'no-store'
-  });
+  const imageUrl = image.type === 'external' ? image.external.url : image.file?.url;
+  if (!imageUrl) return notFound();
 
-  if (!blockRes.ok) {
-    return new Response('Could not load Notion image block', { status: blockRes.status });
-  }
+  const imageRes = await fetch(imageUrl, { cache: 'no-store' });
+  if (!imageRes.ok) return new Response('Could not load image', { status: 502 });
 
-  const block = await blockRes.json();
-  const image = block.type === 'image' ? block.image : null;
-  const imageUrl = image?.type === 'external' ? image.external.url : image?.file?.url;
-
-  if (!imageUrl) {
-    return new Response('Image not found', { status: 404 });
-  }
-
-  const imageRes = await fetch(imageUrl);
-
-  if (!imageRes.ok) {
-    return new Response('Could not load image', { status: imageRes.status });
-  }
-
-  return new Response(await imageRes.arrayBuffer(), {
+  return new Response(imageRes.body, {
     headers: {
       'Content-Type': imageRes.headers.get('content-type') || 'image/jpeg',
       'Cache-Control': 'public, max-age=86400, s-maxage=604800, stale-while-revalidate=604800'

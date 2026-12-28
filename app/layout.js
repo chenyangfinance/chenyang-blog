@@ -1,9 +1,11 @@
 import Link from 'next/link';
 import './globals.css';
+import { SITE_DESCRIPTION, SITE_TITLE, SITE_URL } from '../lib/site';
 
 export const metadata = {
-  title: "Chen Yang's Personal Website",
-  description: "Assistant Professor at UCD Smurfit Business School",
+  metadataBase: new URL(SITE_URL),
+  title: { default: SITE_TITLE, template: '%s | Chen Yang' },
+  description: SITE_DESCRIPTION
 };
 
 export default function RootLayout({ children }) {
