@@ -177,6 +177,23 @@
       "note": null
     },
     {
+      "id": "10.1111/1475-679x.70050",
+      "title": "Generative AI in Financial Reporting",
+      "authors": [
+        "Blankespoor",
+        "deHaan",
+        "Li"
+      ],
+      "year": 2026,
+      "venue": "Journal of Accounting Research",
+      "venueShort": "JAR",
+      "field": "Accounting",
+      "status": "published",
+      "url": "https://doi.org/10.1111/1475-679x.70050",
+      "doi": "10.1111/1475-679x.70050",
+      "note": null
+    },
+    {
       "id": "10.1111/1475-679x.70051",
       "title": "How Stock Market Participants Use Generative Artificial Intelligence: Evidence from User-Platform Interaction",
       "authors": [
@@ -210,23 +227,6 @@
       "status": "published",
       "url": "https://www.sciencedirect.com/science/article/abs/pii/S0165410125000187",
       "doi": null,
-      "note": null
-    },
-    {
-      "id": "10.2139/ssrn.4986017",
-      "title": "Generative AI in Financial Reporting",
-      "authors": [
-        "Blankespoor",
-        "deHaan",
-        "Li"
-      ],
-      "year": null,
-      "venue": "SSRN Working Paper",
-      "venueShort": "SSRN",
-      "field": "Accounting",
-      "status": "working-paper",
-      "url": "https://doi.org/10.2139/ssrn.4986017",
-      "doi": "10.2139/ssrn.4986017",
       "note": null
     },
     {
