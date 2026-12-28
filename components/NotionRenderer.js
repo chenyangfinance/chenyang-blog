@@ -1,12 +1,10 @@
-export default async function NotionRenderer({ blockId, token, compact = false }) {
+import Image from 'next/image';
+import { getBlocks } from '../lib/notion';
+
+export default async function NotionRenderer({ blockId, compact = false, imageAlt = '' }) {
   const contentFontFamily = '"IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif';
 
-  const res = await fetch(`https://api.notion.com/v1/blocks/${blockId}/children?page_size=100`, {
-    headers: { 'Authorization': `Bearer ${token}`, 'Notion-Version': '2022-06-28' },
-    next: { revalidate: 60 }
-  });
-  const data = await res.json();
-  const blocks = data.results || [];
+  const blocks = await getBlocks(blockId);
 
   const renderText = (textArr) => {
     if (!textArr) return null;
@@ -25,7 +23,7 @@ export default async function NotionRenderer({ blockId, token, compact = false }
 
   const renderChildren = (block) => block.has_children ? (
     <div style={{ marginTop: '0.45em' }}>
-      <NotionRenderer blockId={block.id} token={token} compact />
+      <NotionRenderer blockId={block.id} imageAlt={imageAlt} compact />
     </div>
   ) : null;
 
@@ -87,24 +85,28 @@ export default async function NotionRenderer({ blockId, token, compact = false }
         const src = value.type === 'external' ? value.external.url : value.file?.url;
         return src ? (
           <div key={id} style={{ margin: '1.5em 0', textAlign: 'center' }}>
-            {/* 🚨 修改点：maxWidth 从 100% 改为 50%，图片宽度减半 */}
-            <img
+            {/* width/height only pick the resized file; the CSS below sets the displayed size */}
+            <Image
               src={`/api/notion-image/${id}`}
+              width={384}
+              height={384}
               style={{
-                maxWidth: '25%',  // 👈 关键修改在这里
+                width: 'auto',
+                height: 'auto',
+                maxWidth: 'max(25%, 160px)',
                 maxHeight: '400px',
                 objectFit: 'contain',
                 borderRadius: '8px',
-                boxShadow: '0 4px 12px rgba(0,0,0,0.1)' // 🎁 额外赠送：加个浅浅的阴影，更有质感
+                boxShadow: '0 4px 12px rgba(0,0,0,0.1)'
               }}
-              alt="Notion Image"
+              alt={value.caption?.map((t) => t.plain_text).join('') || imageAlt}
             />
           </div>
         ) : null;
       case 'column_list':
-        return <div key={id} style={{ display: 'flex', gap: '30px', flexWrap: 'wrap', margin: '2em 0' }}><NotionRenderer blockId={id} token={token} /></div>;
+        return <div key={id} style={{ display: 'flex', gap: '30px', flexWrap: 'wrap', margin: '2em 0' }}><NotionRenderer blockId={id} imageAlt={imageAlt} /></div>;
       case 'column':
-        return <div key={id} style={{ flex: 1, minWidth: '300px' }}><NotionRenderer blockId={id} token={token} /></div>;
+        return <div key={id} style={{ flex: 1, minWidth: '300px' }}><NotionRenderer blockId={id} imageAlt={imageAlt} /></div>;
       default:
         return value?.rich_text?.length ? (
           <p key={id} style={{ marginBottom: compact ? '0.35em' : '1.2em' }}>

@@ -1,35 +1,46 @@
 import Link from 'next/link';
+import { notFound } from 'next/navigation';
 import NotionRenderer from '../../../components/NotionRenderer';
+import { getPostById } from '../../../lib/notion';
+import { SITE_DESCRIPTION, pageMetadata } from '../../../lib/site';
+
+export const revalidate = 60;
+
+export function generateStaticParams() {
+  return [];
+}
+
+// Only published posts are served: the Notion token can read drafts too.
+async function loadPost(params) {
+  const { id } = await params;
+  const post = await getPostById(id);
+  if (!post) notFound();
+  return post;
+}
+
+export async function generateMetadata({ params }) {
+  const post = await loadPost(params);
+  return pageMetadata({ title: post.title, description: SITE_DESCRIPTION, path: `/post/${post.id}` });
+}
 
 export default async function PostPage({ params }) {
-  // 🚨 同样在这里加上 await 处理参数
-  const resolvedParams = await params;
-  const { id } = resolvedParams;
-  
-  const TOKEN = process.env.NOTION_AUTH_TOKEN;
-
-  // 获取页面属性（标题、日期等）
-  const pageRes = await fetch(`https://api.notion.com/v1/pages/${id}`, {
-    headers: { 'Authorization': `Bearer ${TOKEN}`, 'Notion-Version': '2022-06-28' },
-    next: { revalidate: 60 }
-  });
-  const page = await pageRes.json();
+  const post = await loadPost(params);
 
   return (
     <div>
       <nav style={{ marginBottom: '40px' }}>
         <Link href="/blog" style={{ color: '#999', textDecoration: 'none', fontSize: '14px' }}>← Back to Blog</Link>
       </nav>
-      
+
       <h1 style={{ fontSize: '2.5em', fontWeight: '800', marginBottom: '10px', letterSpacing: '-0.03em' }}>
-        {page.properties?.title?.title[0]?.plain_text || 'Untitled'}
+        {post.title}
       </h1>
-      
+
       <div style={{ color: '#999', fontSize: '14px', marginBottom: '40px', paddingBottom: '20px', borderBottom: '1px solid #eee' }}>
-        {page.properties?.date?.date?.start || 'No Date'}
+        {post.date || 'No Date'}
       </div>
 
-      <NotionRenderer blockId={id} token={TOKEN} />
+      <NotionRenderer blockId={post.id} />
     </div>
   );
 }
